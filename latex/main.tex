@@ -1,0 +1,155 @@
+\documentclass[reqno,12pt]{amsart}
+
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[justification=centering]{caption}
+\usepackage{enumitem}
+\usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[subsection]
+\newtheorem{example}{Example}[subsection]
+\newtheorem{method}{Method}[subsection]
+\theoremstyle{remark}
+\newtheorem{claim}{Claim}[subsection]
+\newtheorem{question}{Question}[subsection]
+\newtheorem{note}{Note}[subsection]
+
+\title{Hillsdale Thesis Summary} 
+\author{Charles Destefani}
+\date{June 2022}
+
+\begin{document}
+\maketitle
+
+I attended Hillsdale College from 2018–2021 where I studied Applied Mathematics and minored in Physics. Below is a summary of my senior thesis, studied with Dr. David Gaebler and Dr. Ryan Hutchinson of Hillsdale College, titled \emph{“An Exhaustive Examination of the Numerical Ranges of $2 \times 2$ Matrices.”} In it, we studied $2 \times 2$ complex random matrices analytically and with statistical methods to understand how the numerical range operator behaves in the simplest cases.
+
+\section{}
+A numerical range is a bounded linear operator on a separable Hilbert space with an induced norm of unit length; for our purposes it is simply an operator on a square matrix with complex entries where the induced norm is the Euclidean length. This operator succinctly captures information about the matrix as a projection—specifically how that matrix projects the unit circle. Its definition is:
+\begin{equation}
+    W(A) = \{ x^* A x : x \in \mathbb{C}^n, \; x^* x \le 1 \}, \quad \text{where $A$ is an $n \times n$ matrix.}
+\end{equation}
+
+This function has some useful properties that were frequently used in the project:
+\begin{enumerate}
+    \item Numerical ranges are always convex sets (a convex set is one in which a line segment between any two points in the set is fully contained in the set). This is a result of the famous Toeplitz–Hausdorff theorem. 
+    \item Numerical ranges of $2 \times 2$ matrices always yield ellipses due to the Elliptical Range Theorem (ERT). It is worth noting that such explicit geometrical descriptions of larger matrices do not currently exist, except in special cases.
+    \item $W(cA - dI) = cW(A) - d \quad \forall \; c,d \in \mathbb{C}$. This means that the numerical range is a linear function.
+\end{enumerate}
+
+One of two key questions in my thesis was: “What happens when matrices with random entries go through the numerical range operator?” Ideally, we could analyze the probability distributions of the geometric properties of the ellipse (resulting from the $2 \times 2$ matrix’s numerical range). This question led us to examine the ERT. It is usually stated as:
+
+\begin{theorem}[Standard ERT]
+Let $A$ be a $2\times2$ matrix with eigenvalues $\lambda_1$ and $\lambda_2$. The numerical range of $A$ is a filled-in ellipse with $\lambda_1$ and $\lambda_2$ as foci, and $\sqrt{\operatorname{tr}(A^* A) - |\lambda_1|^2 - |\lambda_2|^2}$ as the length of the minor axis.
+\end{theorem}
+
+If each entry in the matrix is a complex random variable (a linear combination of two real, independent, identically distributed random variables), using this formula would require first analytically solving the distributions of the matrix’s eigenvalues and Frobenius norm. These quantities likely do not have closed-form solutions. We proceeded by putting the ERT in terms of the matrix’s entries:
+
+\begin{theorem}[Restatement of ERT]
+Let the matrix $A$ be
+\[
+A = 
+\begin{bmatrix} 
+a & b\\
+c & d
+\end{bmatrix},
+\quad \text{where } a,b,c,d \in \mathbb{C}.
+\]
+Then the numerical range of $A$ is a filled-in ellipse with:
+\begin{enumerate}
+    \item Center at $(a+d)/2$.
+    \item Foci at $\frac{(a+d) \pm \sqrt{(a-d)^2 + 4bc}}{2}$.
+    \item Focal length $\sqrt{|(a-d)^2 + 4bc|}/2$.
+    \item Minor axis length $\sqrt{|b|^2 + |c|^2 + |a-d|^2/2 - |(a-d)^2 + 4bc|/2}$.
+    \item Major axis length $\sqrt{|b|^2 + |c|^2 + |a-d|^2/2 + |(a-d)^2 + 4bc|/2}$.
+\end{enumerate}
+\end{theorem}
+
+When $A$ is real and each value is distributed uniformly between 0 and 1, the distributions of its major and minor axes are:
+\begin{equation}
+    f_{\text{minor axis}} (x) =
+    \begin{cases} 
+        2 - 2x, & 0 \le x \le 1,\\
+        0, & \text{otherwise.}
+    \end{cases}
+\end{equation}
+and
+
+\begin{equation}
+\small
+\begin{split}
+f_{\text{major axis}}(x) =
+\begin{cases}
+2x^2 - x^3, & 0 \le x \le 1,\\[6pt]
+2x\!\left(\tfrac{3}{2} + x^2 - 2x - 2\sqrt{x^2 - 1} + 2\arctan\!\sqrt{x^2 - 1}\right), & 1 \le x \le \sqrt{2},\\[6pt]
+2x\!\left(-\tfrac{1}{2} + 2\sqrt{x^2 - 1} - 2x + 2\arctan\!\frac{1}{\sqrt{x^2 - 1}}\right), & \sqrt{2} \le x \le 2,\\[6pt]
+2x\!\Bigl(-\tfrac{5}{2} - \tfrac{x^2}{2} + 2\sqrt{x^2 - 1} + \sqrt{x^2 - 4} + 
+2\arctan\!\tfrac{1}{\sqrt{x^2 - 1}} - 2\arctan\!\tfrac{1}{2\sqrt{x^2 - 4}}\Bigr), & 2 \le x \le \sqrt{5},\\[6pt]
+0, & \text{otherwise.}
+\end{cases}
+\end{split}
+\end{equation}
+
+
+These results agree closely with the simulated distributions under the same conditions. They were obtained by generating $100{,}000$ random $2 \times 2$ matrices (each entry uniformly distributed), computing the ERT-derived geometric properties, and forming histograms that statistically converge to the analytical probability distributions.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \includegraphics[width=\textwidth, height=4cm]{minor_axis.png}
+        \caption{Exact distribution of the minor axis length.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \includegraphics[width=\textwidth]{major_axis.png}
+        \caption{Exact distribution of the major axis length.}
+    \end{subfigure}
+    \caption{Exact distributions of the minor and major axis lengths.}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \includegraphics[width=\textwidth]{simulation_mi.png}
+        \caption{Simulated distribution of the minor axis length.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \includegraphics[width=\textwidth]{simulation_ma.png}
+        \caption{Simulated distribution of the major axis length.}
+    \end{subfigure}
+    \caption{Simulated distributions of the minor and major axis lengths.}
+\end{figure}
+
+\section{}
+The second key question addressed in my thesis was: “Can the origin problem be solved on this subset of matrices?” The origin problem is an open question in convex analysis; solving it would entail finding necessary and sufficient conditions on a matrix that guarantee its numerical range will contain the origin. 
+
+In the $2 \times 2$ case, we know the numerical range is a filled-in ellipse. By definition, the sum of the distances from two foci to any point on the ellipse equals the length of the major axis. Thus,
+\begin{equation}
+    |z - \lambda_1| + |z - \lambda_2| \le \sqrt{\operatorname{tr}(A^*A) - 2\operatorname{Re}(\lambda_1 \overline{\lambda_2})}
+\end{equation}
+defines the numerical range of $A$. If this holds for $z = 0$, the numerical range contains the origin.
+
+\begin{theorem}[Origin Containment Theorem]
+The numerical range of a $2 \times 2$ matrix
+\[
+A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}
+\]
+contains the origin if and only if it satisfies
+\[
+\operatorname{Re}(\overline{a} d) + |ad - bc| \le \frac{|b|^2 + |c|^2}{2}.
+\]
+\end{theorem}
+
+Finally, if we again consider $A$ with real, uniformly distributed entries in $[0,1]$, the probability that its numerical range contains the origin is
+\[
+\frac{\ln(1/4)}{24} + \frac{91}{144} \approx 0.57418,
+\]
+which agrees with the simulated probability $0.5742$.
+
+This project helped me become familiar with statistical processes, complex numbers, and programming in R and MATLAB. See the full thesis write-up and code in the associated repository.
+\end{document}
